@@ -1,0 +1,377 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile information and preferences.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "age": {
+          "type": "number",
+          "description": "User's age in years."
+        },
+        "weight": {
+          "type": "number",
+          "description": "User's weight in kilograms or pounds."
+        },
+        "height": {
+          "type": "number",
+          "description": "User's height in centimeters or inches."
+        },
+        "activityLevel": {
+          "type": "string",
+          "description": "User's activity level (e.g., sedentary, lightly active, moderately active, very active, extra active)."
+        },
+        "weightGoal": {
+          "type": "string",
+          "description": "User's weight goal (e.g., lose weight, maintain weight, gain weight)."
+        },
+        "timeline": {
+          "type": "string",
+          "description": "Timeline for achieving the weight goal (e.g., short-term, long-term)."
+        },
+        "bmi": {
+          "type": "number",
+          "description": "User's Body Mass Index."
+        },
+        "bmr": {
+          "type": "number",
+          "description": "User's Basal Metabolic Rate."
+        },
+        "dietaryPreferences": {
+          "type": "array",
+          "description": "User's dietary preferences (e.g., vegan, vegetarian, keto, paleo).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allergies": {
+          "type": "array",
+          "description": "User's allergies (e.g., peanuts, dairy, gluten).",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "age",
+        "weight",
+        "height",
+        "activityLevel",
+        "weightGoal",
+        "timeline"
+      ]
+    },
+    "MealPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MealPlan",
+      "type": "object",
+      "description": "Represents a user's meal plan for a specific day.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the meal plan."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N MealPlan)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date for which the meal plan is created.",
+          "format": "date-time"
+        },
+        "breakfastId": {
+          "type": "string",
+          "description": "Reference to Recipe for breakfast."
+        },
+        "lunchId": {
+          "type": "string",
+          "description": "Reference to Recipe for lunch."
+        },
+        "dinnerId": {
+          "type": "string",
+          "description": "Reference to Recipe for dinner."
+        },
+        "snackIds": {
+          "type": "array",
+          "description": "References to Recipe for snacks.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date"
+      ]
+    },
+    "Recipe": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Recipe",
+      "type": "object",
+      "description": "Represents a recipe with its nutritional information and cooking instructions.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the recipe."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the recipe."
+        },
+        "cuisineType": {
+          "type": "string",
+          "description": "Type of cuisine (e.g., Italian, Mexican, Asian)."
+        },
+        "cookingTime": {
+          "type": "number",
+          "description": "Cooking time in minutes."
+        },
+        "difficultyLevel": {
+          "type": "string",
+          "description": "Difficulty level (e.g., easy, medium, hard)."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Step-by-step cooking instructions."
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "List of ingredients with measurements.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calories": {
+          "type": "number",
+          "description": "Total calories in the recipe."
+        },
+        "protein": {
+          "type": "number",
+          "description": "Amount of protein in grams."
+        },
+        "carbs": {
+          "type": "number",
+          "description": "Amount of carbohydrates in grams."
+        },
+        "fat": {
+          "type": "number",
+          "description": "Amount of fat in grams."
+        },
+        "micronutrients": {
+          "type": "array",
+          "description": "List of micronutrients (vitamins, minerals).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userRating": {
+          "type": "number",
+          "description": "The rating that the user has given the recipe."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "cuisineType",
+        "cookingTime",
+        "difficultyLevel",
+        "instructions",
+        "ingredients",
+        "calories",
+        "protein",
+        "carbs",
+        "fat"
+      ]
+    },
+    "ShoppingList": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ShoppingList",
+      "type": "object",
+      "description": "Represents a shopping list generated from a meal plan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the shopping list."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ShoppingList)"
+        },
+        "mealPlanId": {
+          "type": "string",
+          "description": "Reference to MealPlan. (Relationship: MealPlan 1:1 ShoppingList)"
+        },
+        "items": {
+          "type": "array",
+          "description": "List of items in the shopping list.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "generatedDate": {
+          "type": "string",
+          "description": "The date that this shopping list was generated",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mealPlanId",
+        "items"
+      ]
+    },
+    "FoodLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FoodLog",
+      "type": "object",
+      "description": "Represents a user's food log entry for a specific meal.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the food log entry."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N FoodLog)"
+        },
+        "recipeId": {
+          "type": "string",
+          "description": "Reference to Recipe. (Relationship: Recipe 1:N FoodLog)"
+        },
+        "mealType": {
+          "type": "string",
+          "description": "Type of meal (e.g., breakfast, lunch, dinner, snack)."
+        },
+        "portionSize": {
+          "type": "number",
+          "description": "Portion size in grams or ounces."
+        },
+        "logDate": {
+          "type": "string",
+          "description": "Date and time when the meal was logged.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "recipeId",
+        "mealType",
+        "portionSize",
+        "logDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/profile",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Accessible only by the user with the matching userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/mealPlans/{mealPlanId}",
+        "definition": {
+          "entityName": "MealPlan",
+          "schema": {
+            "$ref": "#/backend/entities/MealPlan"
+          },
+          "description": "Stores meal plans for a specific user. Accessible only by the user with the matching userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "mealPlanId",
+              "description": "The unique identifier for the meal plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/recipes/{recipeId}",
+        "definition": {
+          "entityName": "Recipe",
+          "schema": {
+            "$ref": "#/backend/entities/Recipe"
+          },
+          "description": "Stores recipe data. Publicly accessible, but create/update operations might be restricted to admins or recipe creators.",
+          "params": [
+            {
+              "name": "recipeId",
+              "description": "The unique identifier for the recipe."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/shoppingLists/{shoppingListId}",
+        "definition": {
+          "entityName": "ShoppingList",
+          "schema": {
+            "$ref": "#/backend/entities/ShoppingList"
+          },
+          "description": "Stores shopping lists for a specific user. Accessible only by the user with the matching userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "shoppingListId",
+              "description": "The unique identifier for the shopping list."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/foodLogs/{foodLogId}",
+        "definition": {
+          "entityName": "FoodLog",
+          "schema": {
+            "$ref": "#/backend/entities/FoodLog"
+          },
+          "description": "Stores food log entries for a specific user. Accessible only by the user with the matching userId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "foodLogId",
+              "description": "The unique identifier for the food log entry."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure security, scalability, and ease of debugging, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). It also focuses on explicit state modeling and predictable schemas to improve clarity and maintainability.\n\n*   **UserProfile**: Stored at `/users/{userId}/profile` which aligns with Path-Based Ownership. No denormalization needed as access control is directly tied to the authenticated user.\n*   **MealPlan**: Stored as a subcollection `/users/{userId}/mealPlans/{mealPlanId}`, leveraging path-based ownership. Each MealPlan is directly associated with a user.\n*   **Recipe**: Stored in a flat collection `/recipes/{recipeId}`. Recipes can be public and therefore need to be in a flat collection, so any user can access them. If certain recipes needed to be private, they would instead be stored at `/users/{userId}/recipes/{recipeId}`.\n*   **ShoppingList**: Stored as a subcollection `/users/{userId}/shoppingLists/{shoppingListId}`, linking it directly to a user. Each shopping list is based on a meal plan, making it owned by the user.\n*   **FoodLog**: Stored under `/users/{userId}/foodLogs/{foodLogId}`, using path-based ownership. Food logs are associated with specific user profiles.\n\n**Authorization Independence:** Authorization Independence is achieved by ensuring that access control for subcollections does not rely on `get()` calls to parent documents. For example, MealPlans are stored under `/users/{userId}/mealPlans/{mealPlanId}`, and access is controlled by verifying that `request.auth.uid == userId`.\n\n**Clarity of Intent:** The structure clearly defines the relationships between entities and their owners. Path-based ownership (`/users/{userId}/...`) explicitly indicates that the user with the ID `{userId}` owns the data within that path.\n\n**DBAC (No Custom Claims):** User roles and permissions are managed solely through Firestore security rules, based on `request.auth.uid`. There is no reliance on custom claims.\n\n**QAPs (Rules are not Filters):** The segregation of user-owned data (under `/users/{userId}`) and public data (like `/recipes`) ensures that list operations can be securely implemented without filtering. Rules can allow listing only if `request.auth.uid == userId` for user-owned data and allow listing of all recipes in the `recipes` collection.\n"
+  }
+}

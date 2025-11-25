@@ -1,0 +1,183 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model for all personal data,
+ * ensuring that users can only access and manage their own information. All user-specific data,
+ * such as profiles, meal plans, and food logs, is stored in a hierarchical structure under that
+ * user's unique ID. This path-based security approach is simple, performant, and secure.
+ *
+ * Data Structure:
+ * - /users/{userId} -> The user's profile document.
+ * - /users/{userId}/mealPlans/{mealPlanId} -> A user's private meal plans.
+ * - /users/{userId}/shoppingLists/{shoppingListId} -> A user's private shopping lists.
+ * - /users/{userId}/foodLogs/{foodLogId} -> A user's private food logs.
+ * - /recipes/{recipeId} -> A global collection of recipes, readable by anyone.
+ *
+ * Key Security Decisions:
+ * - User Data Privacy: All collections under /users/{userId} are strictly private. A user must
+ *   be authenticated and their UID must match the {userId} in the path to perform any action.
+ * - Public Data: The top-level `/recipes` collection is public for read operations, allowing
+ *   any user (authenticated or not) to view recipes.
+ * - Write Restrictions on Public Data: Writes to the public `/recipes` collection are currently
+ *   disabled by default. This is a critical security measure because the 'Recipe' data model
+ *   lacks an 'ownerId' or 'authorId' field, making it impossible to securely determine who
+ *   should be allowed to modify a recipe. This will require a schema update to enable writes.
+ * - No User Enumeration: Listing documents in the top-level `/users` collection is explicitly
+ *   disallowed to prevent malicious actors from discovering the list of all user IDs.
+ *
+ * Denormalization for Authorization: The rules rely on path-based ownership. The user's UID is
+ * part of the document path (e.g., `/users/{userId}/...`), which allows for fast and simple
+ * authorization checks without needing to read other documents. Additionally, on creation,
+ * documents must contain a `userId` (or `id` for profiles) field that matches the path,
+ * ensuring relational integrity from the start. This field is then enforced to be immutable.
+ *
+ * Structural Segregation: The architecture clearly separates private, user-owned data
+ * (nested under `/users/{userId}`) from globally public data (`/recipes`). This segregation
+ * simplifies security rules and makes list operations on both private and public data highly
+ * performant and secure.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --------------------------------------------------------------------
+    // Helper Functions
+    // --------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the authenticated user's UID matches the given userId.
+     * This is the foundation of the user-ownership model.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * For update/delete operations, checks ownership AND that the document exists.
+     * This prevents unauthorized changes to non-existent documents.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * On CREATE: Validates that the UserProfile's internal `id` field
+     * matches the document's ID in the path ({userId}).
+     */
+    function isUserProfileIdCorrectOnCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    /**
+     * On UPDATE: Enforces that the UserProfile's internal `id` field is immutable.
+     */
+    function isUserProfileIdImmutableOnUpdate() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    /**
+     * On CREATE: Validates that a subcollection document's internal `userId` field
+     * matches the {userId} from the path.
+     */
+    function isUserIdCorrectOnCreate(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    /**
+     * On UPDATE: Enforces that a subcollection document's internal `userId` field
+     * is immutable, preventing it from being reassigned to another user.
+     */
+    function isUserIdImmutableOnUpdate() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    // --------------------------------------------------------------------
+    // User Data
+    // --------------------------------------------------------------------
+
+    /**
+     * @description Controls access to a user's own profile document.
+     * @path /users/{userId}
+     * @allow (create) An authenticated user creating their own profile document.
+     * @deny (get) An authenticated user trying to read another user's profile.
+     * @principle Restricts access to a user's own data tree and enforces self-creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Disallow listing of all users for security.
+      allow create: if isOwner(userId) && isUserProfileIdCorrectOnCreate(userId);
+      allow update: if isExistingOwner(userId) && isUserProfileIdImmutableOnUpdate();
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Controls access to a user's private meal plans.
+       * @path /users/{userId}/mealPlans/{mealPlanId}
+       * @allow (get, list, create, update, delete) A user managing their own meal plans.
+       * @deny (get) Any user trying to access another user's meal plans.
+       * @principle Enforces strict ownership for all reads and writes in a user's private subcollection.
+       */
+      match /mealPlans/{mealPlanId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isUserIdCorrectOnCreate(userId);
+        allow update: if isExistingOwner(userId) && isUserIdImmutableOnUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Controls access to a user's private shopping lists.
+       * @path /users/{userId}/shoppingLists/{shoppingListId}
+       * @allow (get, list, create, update, delete) A user managing their own shopping lists.
+       * @deny (get) Any user trying to access another user's shopping lists.
+       * @principle Enforces strict ownership for all reads and writes in a user's private subcollection.
+       */
+      match /shoppingLists/{shoppingListId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isUserIdCorrectOnCreate(userId);
+        allow update: if isExistingOwner(userId) && isUserIdImmutableOnUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * @description Controls access to a user's private food logs.
+       * @path /users/{userId}/foodLogs/{foodLogId}
+       * @allow (get, list, create, update, delete) A user managing their own food logs.
+       * @deny (get) Any user trying to access another user's food logs.
+       * @principle Enforces strict ownership for all reads and writes in a user's private subcollection.
+       */
+      match /foodLogs/{foodLogId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isUserIdCorrectOnCreate(userId);
+        allow update: if isExistingOwner(userId) && isUserIdImmutableOnUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    // --------------------------------------------------------------------
+    // Public Data
+    // --------------------------------------------------------------------
+
+    /**
+     * @description Controls access to the global collection of recipes.
+     * @path /recipes/{recipeId}
+     * @allow (get, list) Any user, authenticated or not, viewing recipes.
+     * @deny (create, update, delete) Any user attempting to write to the collection.
+     * @principle Allows public read access but denies all writes for security until a proper ownership model is implemented.
+     */
+    match /recipes/{recipeId} {
+      allow get: if true;
+      allow list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Recipe' entity is missing an 'ownerId' or 'authorId' field.
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+  }
+}
