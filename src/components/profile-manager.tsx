@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,6 +8,12 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { calculateBmi, getBmiCategory, calculateBmr } from '@/lib/utils';
 import { LineChart, User, TrendingUp } from 'lucide-react';
+import { useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, onSnapshot } from 'firebase/firestore';
+import { WithId } from '@/firebase/firestore/use-collection';
+import { Button } from './ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
 
 type UserProfile = {
   age: number;
@@ -17,14 +23,35 @@ type UserProfile = {
   activityLevel: string;
 };
 
+const initialProfile: UserProfile = {
+  age: 30,
+  gender: 'female',
+  weight: 65,
+  height: 165,
+  activityLevel: 'lightly active',
+};
+
 export function ProfileManager() {
-  const [profile, setProfile] = useState<UserProfile>({
-    age: 30,
-    gender: 'female',
-    weight: 65,
-    height: 165,
-    activityLevel: 'lightly active',
-  });
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const [profile, setProfile] = useState<UserProfile>(initialProfile);
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
+
+  const userProfileRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [user, firestore]);
+
+  useEffect(() => {
+    if (!userProfileRef) return;
+    const unsubscribe = onSnapshot(userProfileRef, (docSnap) => {
+      if (docSnap.exists()) {
+        setProfile(docSnap.data() as UserProfile);
+      }
+    });
+    return () => unsubscribe();
+  }, [userProfileRef]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -32,7 +59,20 @@ export function ProfileManager() {
   };
 
   const handleSelectChange = (name: keyof UserProfile) => (value: string) => {
-    setProfile(prev => ({ ...prev, [name]: value }));
+    setProfile(prev => ({ ...prev, [name]: value as any }));
+  };
+
+  const handleSave = async () => {
+    if (!userProfileRef) return;
+    setLoading(true);
+    try {
+      await setDoc(userProfileRef, profile, { merge: true });
+      toast({ title: 'Profile Saved', description: 'Your profile has been updated.' });
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
+    } finally {
+      setLoading(false);
+    }
   };
   
   const { bmi, bmiCategory, bmr } = useMemo(() => {
@@ -61,14 +101,22 @@ export function ProfileManager() {
           value: "Maintain",
           description: "Goal: 65kg",
       }
-  ]
+  ];
+
+  if (isUserLoading) {
+    return <p>Loading profile...</p>;
+  }
+
+  if (!user) {
+    return <p>Please sign in to view your profile.</p>;
+  }
 
   return (
     <div className="grid md:grid-cols-3 gap-8">
       <Card className="md:col-span-2">
         <CardHeader>
           <CardTitle>Personal Information</CardTitle>
-          <CardDescription>This information helps us personalize your meal plans.</CardDescription>
+          <CardDescription>This information helps us personalize your meal plans. Your email: {user.email}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
             <div className="space-y-2">
@@ -110,6 +158,12 @@ export function ProfileManager() {
                     <SelectItem value="extra active">Extra Active</SelectItem>
                     </SelectContent>
                 </Select>
+            </div>
+            <div>
+              <Button onClick={handleSave} disabled={loading}>
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Save Profile
+              </Button>
             </div>
         </CardContent>
       </Card>

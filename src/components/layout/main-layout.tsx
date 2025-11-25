@@ -3,19 +3,29 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarInset, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Home, CalendarDays, BookOpen, Target, User, UtensilsCrossed } from 'lucide-react';
+import { Home, CalendarDays, BookOpen, Target, User, UtensilsCrossed, LogIn, LogOut } from 'lucide-react';
 import { BottomNav } from './bottom-nav';
+import { useUser } from '@/firebase';
+import { getAuth, signOut } from 'firebase/auth';
+import { Button } from '../ui/button';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/meal-plan', label: 'Meal Plan', icon: CalendarDays },
-  { href: '/recipes', label: 'Recipes', icon: BookOpen },
-  { href: '/track', label: 'Track', icon: Target },
-  { href: '/profile', label: 'Profile', icon: User },
+  { href: '/', label: 'Home', icon: Home, protected: false },
+  { href: '/meal-plan', label: 'Meal Plan', icon: CalendarDays, protected: true },
+  { href: '/recipes', label: 'Recipes', icon: BookOpen, protected: false },
+  { href: '/track', label: 'Track', icon: Target, protected: true },
 ];
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { user } = useUser();
+  const auth = getAuth();
+
+  const handleSignOut = () => {
+    signOut(auth);
+  };
+
+  const visibleNavItems = navItems.filter(item => !item.protected || user);
 
   return (
     <SidebarProvider>
@@ -28,7 +38,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
-            {navItems.map((item) => (
+            {visibleNavItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton asChild data-active={pathname === item.href}>
                   <Link href={item.href}>
@@ -38,6 +48,37 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+             {user && (
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild data-active={pathname === '/profile'}>
+                  <Link href="/profile">
+                    <User />
+                    <span>Profile</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarContent className="!flex-grow-0">
+           <SidebarMenu>
+            {user ? (
+              <SidebarMenuItem>
+                <SidebarMenuButton onClick={handleSignOut}>
+                  <LogOut />
+                  <span>Sign Out</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ) : (
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild data-active={pathname === '/login'}>
+                  <Link href="/login">
+                    <LogIn />
+                    <span>Sign In</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )}
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
