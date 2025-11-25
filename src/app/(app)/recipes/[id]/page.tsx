@@ -1,4 +1,5 @@
 
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { recipes } from '@/lib/recipes';
@@ -7,8 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, BarChart, Users, Flame, Beef, Wheat, Droplets } from 'lucide-react';
 
-export default function RecipeDetailPage({ params }: { params: { id: string } }) {
-  const recipe = recipes.find((r) => r.id === params.id);
+export default async function RecipeDetailPage({ params }: { params: { id: string } }) {
+  const resolvedParams = await params;
+  const recipe = recipes.find((r) => r.id === resolvedParams.id);
 
   if (!recipe) {
     notFound();
