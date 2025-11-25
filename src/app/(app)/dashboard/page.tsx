@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Bot, ChefHat, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
 import { RecommendationGenerator } from '@/components/recommendation-generator';
+import { NutritionTracker } from '@/components/nutrition-tracker';
 
 
 const features = [
@@ -53,6 +54,10 @@ export default function DashboardPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section>
+        <NutritionTracker />
       </section>
 
       <section>

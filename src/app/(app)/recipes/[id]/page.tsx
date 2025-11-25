@@ -5,7 +5,7 @@ import { recipes } from '@/lib/recipes';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { Clock, BarChart, Users, Flame, Protein, Wheat, Droplets } from 'lucide-react';
+import { Clock, BarChart, Users, Flame, Beef, Wheat, Droplets } from 'lucide-react';
 
 export default function RecipeDetailPage({ params }: { params: { id: string } }) {
   const recipe = recipes.find((r) => r.id === params.id);
@@ -24,7 +24,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
 
   const nutritionStats = [
       { icon: <Flame className="w-5 h-5 text-red-500" />, label: 'Calories', value: recipe.nutrition.calories },
-      { icon: <Protein className="w-5 h-5 text-blue-500" />, label: 'Protein', value: `${recipe.nutrition.protein}g` },
+      { icon: <Beef className="w-5 h-5 text-blue-500" />, label: 'Protein', value: `${recipe.nutrition.protein}g` },
       { icon: <Wheat className="w-5 h-5 text-yellow-500" />, label: 'Carbs', value: `${recipe.nutrition.carbs}g` },
       { icon: <Droplets className="w-5 h-5 text-orange-500" />, label: 'Fat', value: `${recipe.nutrition.fat}g` },
   ]
@@ -118,4 +118,3 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
     </div>
   );
 }
-
