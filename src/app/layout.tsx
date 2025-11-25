@@ -1,9 +1,9 @@
+
 import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { MainLayout } from '@/components/layout/main-layout';
-import './globals.css';
 import { FirebaseClientProvider } from '@/firebase';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'SmartPlate',
@@ -29,10 +29,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-body antialiased min-h-screen')}>
+      <body className={cn('font-body antialiased min-h-screen bg-background')}>
         <FirebaseClientProvider>
-          <MainLayout>{children}</MainLayout>
-          <Toaster />
+            {children}
+            <Toaster />
         </FirebaseClientProvider>
       </body>
     </html>

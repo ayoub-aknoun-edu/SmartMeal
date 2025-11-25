@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -8,7 +9,7 @@ import { useUser } from '@/firebase';
 import { getAuth, signOut } from 'firebase/auth';
 
 const navItems = [
-  { href: '/', label: 'Home', icon: Home, protected: false },
+  { href: '/dashboard', label: 'Home', icon: Home, protected: true },
   { href: '/meal-plan', label: 'Plan', icon: CalendarDays, protected: true },
   { href: '/recipes', label: 'Recipes', icon: BookOpen, protected: false },
   { href: '/track',label: 'Track', icon: Target, protected: true },
