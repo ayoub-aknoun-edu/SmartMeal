@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant and healthy salad bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjQwMjE3MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "recipe-1",
+      "description": "Grilled chicken with roasted vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1632158929962-a929c9e87570?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxncmlsbGVkJTIwY2hpY2tlbnxlbnwwfHx8fDE3NjQwMDQ5NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled chicken"
+    },
+    {
+      "id": "recipe-2",
+      "description": "Avocado toast with a poached egg.",
+      "imageUrl": "https://images.unsplash.com/photo-1628556820645-63ba5f90e6a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhdm9jYWRvJTIwdG9hc3R8ZW58MHx8fHwxNzYzOTgzMjMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avocado toast"
+    },
+    {
+      "id": "recipe-3",
+      "description": "Quinoa salad with fresh vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1615865417491-9941019fbc00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxxdWlub2ElMjBzYWxhZHxlbnwwfHx8fDE3NjM5ODI3NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quinoa salad"
+    },
+    {
+      "id": "recipe-4",
+      "description": "Spaghetti bolognese.",
+      "imageUrl": "https://images.unsplash.com/photo-1572441713132-c542fc4fe282?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGFnaGV0dGklMjBib2xvZ25lc2V8ZW58MHx8fHwxNzYzOTUyOTE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaghetti bolognese"
+    },
+    {
+      "id": "recipe-5",
+      "description": "Lentil soup.",
+      "imageUrl": "https://images.unsplash.com/photo-1591266798549-32fa7cd32f45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZW50aWwlMjBzb3VwfGVufDB8fHx8MTc2NDAzNzgyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentil soup"
+    },
+    {
+      "id": "recipe-6",
+      "description": "Salmon with asparagus.",
+      "imageUrl": "https://images.unsplash.com/photo-1560717845-968823efbee1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYWxtb24lMjBhc3BhcmFndXN8ZW58MHx8fHwxNzY0MDMzNjAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salmon asparagus"
+    }
+  ]
 }
