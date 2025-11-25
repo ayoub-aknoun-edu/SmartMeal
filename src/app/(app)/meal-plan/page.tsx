@@ -1,3 +1,4 @@
+
 import { MealPlanGenerator } from "@/components/meal-plan-generator";
 
 export default function MealPlanPage() {

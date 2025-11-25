@@ -1,8 +1,10 @@
+'use client';
 
-import { RecommendationGenerator } from '@/components/recommendation-generator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Bot, ChefHat, ShoppingCart } from 'lucide-react';
 import Link from 'next/link';
+import { RecommendationGenerator } from '@/components/recommendation-generator';
+
 
 const features = [
   {
@@ -33,13 +35,13 @@ export default function DashboardPage() {
         <p className="text-muted-foreground mt-1">Here's a quick overview of what you can do.</p>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {features.map((feature, index) => (
-            <Link href={feature.link} key={feature.title} className="block">
+            <Link href={feature.link} key={feature.title} className="block group">
               <Card 
-                className="text-center h-full hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                style={{ animationDelay: `${index * 100}ms`, animationFillMode: 'forwards' }}
+                className="text-center h-full transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1 group-hover:border-primary"
+                style={{ animation: `fadeInUp 0.5s ${index * 100}ms ease-out forwards`, opacity: 0 }}
                 >
                   <CardHeader>
-                      <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
+                      <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit transition-colors duration-300 group-hover:bg-primary/20">
                       {feature.icon}
                       </div>
                       <CardTitle className="mt-4">{feature.title}</CardTitle>
@@ -56,6 +58,18 @@ export default function DashboardPage() {
       <section>
         <RecommendationGenerator />
       </section>
+       <style jsx global>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 import { NutritionTracker } from "@/components/nutrition-tracker";
 
 export default function TrackPage() {

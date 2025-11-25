@@ -1,10 +1,10 @@
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { recipes } from '@/lib/recipes';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { Clock, BarChart, Users, Flame, Protein, Wheat, Droplets } from 'lucide-react';
 
 export default function RecipeDetailPage({ params }: { params: { id: string } }) {
@@ -37,7 +37,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
         <p className="mt-2 text-lg text-muted-foreground">{recipe.description}</p>
       </div>
 
-      <Card className="overflow-hidden mb-8">
+      <Card className="overflow-hidden mb-8 shadow-lg">
         <div className="relative h-64 md:h-96 w-full">
           {image && (
             <Image
@@ -57,7 +57,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
           {stats.map(stat => (
             <div key={stat.label} className="flex flex-col items-center justify-center text-center gap-2">
                 {stat.icon}
-                <p className="text-sm font-medium">{stat.label}</p>
+                <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
                 <p className="text-lg font-bold">{stat.value}</p>
             </div>
           ))}
@@ -68,10 +68,10 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
         <div className="md:col-span-1 space-y-8">
             <Card>
                 <CardContent className="p-6">
-                    <h2 className="text-xl font-bold mb-4">Ingredients</h2>
-                    <ul className="space-y-2 text-muted-foreground">
+                    <h2 className="text-xl font-bold mb-4 font-headline">Ingredients</h2>
+                    <ul className="space-y-3 text-muted-foreground">
                         {recipe.ingredients.map((ing, i) => (
-                        <li key={i} className="flex justify-between">
+                        <li key={i} className="flex justify-between items-center border-b pb-2">
                             <span>{ing.item}</span>
                             <span className="font-medium text-foreground">{ing.amount}</span>
                         </li>
@@ -81,7 +81,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
             </Card>
              <Card>
                 <CardContent className="p-6">
-                    <h2 className="text-xl font-bold mb-4">Nutrition Facts</h2>
+                    <h2 className="text-xl font-bold mb-4 font-headline">Nutrition Facts</h2>
                     <div className="grid grid-cols-2 gap-4">
                         {nutritionStats.map(stat => (
                             <div key={stat.label} className="flex items-center gap-3">
@@ -100,14 +100,14 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
         <div className="md:col-span-2">
           <Card>
             <CardContent className="p-6">
-                <h2 className="text-xl font-bold mb-4">Instructions</h2>
-                <div className="space-y-4">
+                <h2 className="text-xl font-bold mb-4 font-headline">Instructions</h2>
+                <div className="space-y-6">
                     {recipe.instructions.map((step, i) => (
                     <div key={i} className="flex items-start gap-4">
                         <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
                         {i + 1}
                         </div>
-                        <p className="pt-1 text-muted-foreground">{step}</p>
+                        <p className="pt-1 text-muted-foreground leading-relaxed">{step}</p>
                     </div>
                     ))}
                 </div>
@@ -118,3 +118,4 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
     </div>
   );
 }
+

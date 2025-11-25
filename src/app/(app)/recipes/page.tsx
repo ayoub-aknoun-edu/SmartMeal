@@ -1,3 +1,4 @@
+
 import { RecipeList } from '@/components/recipe-list';
 import { recipes } from '@/lib/recipes';
 
