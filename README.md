@@ -71,7 +71,3 @@ Open [http://localhost:9002](http://localhost:9002) with your browser to see the
 - `src/lib/`: Utility functions, static data, and type definitions.
 - `docs/backend.json`: Defines the data schema and relationships for the Firestore database.
 - `firestore.rules`: Security rules to protect user data in Firestore.
-
----
-
-This project was bootstrapped with [Firebase Studio](https://firebase.google.com/docs/studio).
