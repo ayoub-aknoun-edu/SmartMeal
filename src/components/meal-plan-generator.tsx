@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { generateMealPlanAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, RefreshCw } from 'lucide-react';
+import { Loader2, RefreshCw, CalendarDays } from 'lucide-react';
 import React, { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -30,7 +31,7 @@ function SubmitButton() {
 }
 
 export function MealPlanGenerator() {
-  const [state, formAction] = useFormState(generateMealPlanAction, initialState);
+  const [state, formAction] = useActionState(generateMealPlanAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {

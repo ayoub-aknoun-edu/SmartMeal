@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getHealthierAlternativeAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -25,7 +26,7 @@ function SubmitButton() {
 }
 
 export function RecommendationGenerator() {
-  const [state, formAction] = useFormState(getHealthierAlternativeAction, initialState);
+  const [state, formAction] = useActionState(getHealthierAlternativeAction, initialState);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
