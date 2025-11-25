@@ -4,8 +4,28 @@ import Link from 'next/link';
 import { ArrowRight, Bot, ChefHat, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-image');
+
+const features = [
+  {
+    icon: <Bot className="h-8 w-8 text-primary" />,
+    title: 'AI Meal Planner',
+    description: 'Get personalized weekly meal plans based on your goals and preferences.',
+  },
+  {
+    icon: <ChefHat className="h-8 w-8 text-primary" />,
+    title: 'Smart Recipe Database',
+    description: 'Explore thousands of recipes with detailed nutritional information.',
+  },
+  {
+    icon: <ShoppingCart className="h-8 w-8 text-primary" />,
+    title: 'Automated Shopping Lists',
+    description: 'Generate shopping lists from your meal plan with a single click.',
+  },
+];
+
 
 export default function LandingPage() {
   return (
@@ -15,9 +35,14 @@ export default function LandingPage() {
           <ChefHat className="w-8 h-8 text-primary" />
           <h1 className="text-2xl font-bold font-headline">SmartPlate</h1>
         </Link>
-        <Button asChild>
-          <Link href="/login">Get Started</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" asChild>
+            <Link href="/login">Sign In</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/login">Get Started</Link>
+          </Button>
+        </div>
       </header>
       <main className="flex-grow">
         <section className="relative h-[500px] md:h-[600px] w-full flex items-center justify-center text-center">
@@ -47,36 +72,32 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="py-12 md:py-20 bg-background">
+        <section className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center font-headline mb-10">How It Works</h2>
-            <div className="grid gap-10 md:grid-cols-3">
-              <div className="text-center">
-                <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
-                  <Bot className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">AI Meal Planner</h3>
-                <p className="text-muted-foreground">Get personalized weekly meal plans based on your goals and preferences.</p>
-              </div>
-              <div className="text-center">
-                <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
-                  <ChefHat className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">Smart Recipe Database</h3>
-                <p className="text-muted-foreground">Explore thousands of recipes with detailed nutritional information.</p>
-              </div>
-              <div className="text-center">
-                <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
-                  <ShoppingCart className="h-10 w-10 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold mb-2">Automated Shopping Lists</h3>
-                <p className="text-muted-foreground">Generate shopping lists from your meal plan with a single click.</p>
-              </div>
+            <h2 className="text-3xl font-bold text-center font-headline mb-12">How It Works</h2>
+            <div className="grid gap-8 md:grid-cols-3">
+              {features.map((feature, index) => (
+                <Card 
+                  key={feature.title} 
+                  className="text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
+                  style={{ animationDelay: `${index * 150}ms`, animationFillMode: 'both' }}
+                >
+                  <CardHeader>
+                    <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit mb-4">
+                      {feature.icon}
+                    </div>
+                    <CardTitle>{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
       </main>
-      <footer className="p-4 text-center text-sm text-muted-foreground border-t">
+      <footer className="p-6 text-center text-sm text-muted-foreground border-t">
         <p>&copy; {new Date().getFullYear()} SmartPlate. All rights reserved.</p>
       </footer>
     </div>

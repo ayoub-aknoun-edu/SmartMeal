@@ -5,7 +5,7 @@
  * user's unique ID. This path-based security approach is simple, performant, and secure.
  *
  * Data Structure:
- * - /users/{userId} -> The user's profile document.
+ * - /users/{userId}/profile/{userId} -> The user's profile document.
  * - /users/{userId}/mealPlans/{mealPlanId} -> A user's private meal plans.
  * - /users/{userId}/shoppingLists/{shoppingListId} -> A user's private shopping lists.
  * - /users/{userId}/foodLogs/{foodLogId} -> A user's private food logs.
@@ -99,20 +99,25 @@ service cloud.firestore {
     // --------------------------------------------------------------------
     // User Data
     // --------------------------------------------------------------------
-
-    /**
-     * @description Controls access to a user's own profile document.
-     * @path /users/{userId}
-     * @allow (create) An authenticated user creating their own profile document.
-     * @deny (get) An authenticated user trying to read another user's profile.
-     * @principle Restricts access to a user's own data tree and enforces self-creation.
-     */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      // Disallow direct access to the user document itself, only subcollections
+      allow read, write: if false;
       allow list: if false; // Disallow listing of all users for security.
-      allow create: if isOwner(userId) && isUserProfileIdCorrectOnCreate(userId);
-      allow update: if isExistingOwner(userId) && isUserProfileIdImmutableOnUpdate();
-      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Controls access to a user's own profile document.
+       * @path /users/{userId}/profile/{docId}
+       * @allow (create, update, get) An authenticated user managing their own profile document.
+       * @principle Restricts access to a user's own data and enforces self-creation/management.
+       *           The document ID must match the user's ID.
+       */
+      match /profile/{docId} {
+          allow get: if isOwner(userId);
+          allow create: if isOwner(userId) && isUserProfileIdCorrectOnCreate(userId);
+          allow update: if isExistingOwner(userId) && isUserProfileIdImmutableOnUpdate();
+          allow delete: if isExistingOwner(userId);
+      }
+
 
       /**
        * @description Controls access to a user's private meal plans.

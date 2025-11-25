@@ -40,7 +40,7 @@ export function ProfileManager() {
 
   const userProfileRef = useMemoFirebase(() => {
     if (!user) return null;
-    return doc(firestore, 'users', user.uid);
+    return doc(firestore, 'users', user.uid, 'profile', user.uid);
   }, [user, firestore]);
 
   useEffect(() => {
@@ -63,10 +63,10 @@ export function ProfileManager() {
   };
 
   const handleSave = async () => {
-    if (!userProfileRef) return;
+    if (!userProfileRef || !user) return;
     setLoading(true);
     try {
-      await setDoc(userProfileRef, profile, { merge: true });
+      await setDoc(userProfileRef, { ...profile, id: user.uid }, { merge: true });
       toast({ title: 'Profile Saved', description: 'Your profile has been updated.' });
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Error', description: error.message });
@@ -84,19 +84,19 @@ export function ProfileManager() {
 
   const metrics = [
       {
-          icon: <User className="w-6 h-6 text-accent"/>,
+          icon: <User className="w-6 h-6 text-primary"/>,
           label: "BMI",
           value: bmi.toFixed(1),
           description: bmiCategory,
       },
       {
-          icon: <LineChart className="w-6 h-6 text-accent"/>,
+          icon: <LineChart className="w-6 h-6 text-primary"/>,
           label: "BMR",
           value: bmr.toFixed(0),
           description: "calories/day",
       },
       {
-          icon: <TrendingUp className="w-6 h-6 text-accent"/>,
+          icon: <TrendingUp className="w-6 h-6 text-primary"/>,
           label: "Weight Goal",
           value: "Maintain",
           description: "Goal: 65kg",
