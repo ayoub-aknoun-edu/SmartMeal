@@ -1,8 +1,8 @@
-# SmartPlate - Your Personal AI Nutritionist
+# SmartMeal - Your Personal AI Nutritionist
 
-![SmartPlate Hero Image](https://images.unsplash.com/photo-1498837167922-ddd27525d352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjQwMjE3MDh8MA&ixlib=rb-4.1.0&q=80&w=1080)
+![SmartMeal Hero Image](https://images.unsplash.com/photo-1498837167922-ddd27525d352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjQwMjE3MDh8MA&ixlib=rb-4.1.0&q=80&w=1080)
 
-**SmartPlate** is a modern web application designed to be your personal AI-powered nutritionist. It helps you create healthy meal plans, track your nutritional intake, and discover delicious recipes tailored to your personal health goals and preferences.
+**SmartMeal** is a modern web application designed to be your personal AI-powered nutritionist. It helps you create healthy meal plans, track your nutritional intake, and discover delicious recipes tailored to your personal health goals and preferences.
 
 ## ✨ Key Features
 
@@ -42,8 +42,8 @@ To get a local copy up and running, follow these simple steps.
 
 1.  **Clone the repository** (or use this template):
     ```sh
-    git clone https://github.com/your-username/smartplate.git
-    cd smartplate
+    git clone https://github.com/ayoub-aknoun-edu/SmartMeal.git
+    cd SmartMeal
     ```
 2.  **Install NPM packages**:
     ```sh
